@@ -1,0 +1,67 @@
+<ion-header>
+  <!-- Barra superior con gradiente Cyberpunk Violeta a Magenta -->
+  <ion-toolbar style="--background: linear-gradient(135deg, #6200ea 0%, #b300a7 100%); --color: #ffffff; border-bottom: 2px solid #00f0ff; box-shadow: 0 4px 15px rgba(0, 240, 255, 0.3);">
+    <ion-title style="font-weight: 800; text-transform: uppercase; letter-spacing: 2px; font-family: 'Courier New', Courier, monospace; text-shadow: 0 0 10px #00f0ff;">
+      🎮 Venta Videojuegos
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<!-- Fondo del contenido en Gris Oscuro Espacial profundo -->
+<ion-content class="ion-padding" style="--background: #0d0e15;">
+  
+  <!-- Contenedor de lista transparente para no bloquear el fondo de pantalla -->
+  <ion-list style="--background: transparent; background: transparent; padding-bottom: 80px;">
+    
+    <!-- Cada tarjeta de videojuego con fondo oscuro translúcido y bordes de neón -->
+    <ion-item *ngFor="let juego of videojuegos" 
+              style="--background: rgba(25, 27, 41, 0.85); --border-color: transparent; margin-bottom: 16px; border-radius: 12px; border: 1px solid rgba(0, 240, 255, 0.2); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4); padding: 6px 0;">
+      
+      <!-- Miniatura con borde brillante e iluminación interna -->
+      <ion-thumbnail slot="start" style="--border-radius: 8px; border: 2px solid #ff007f; box-shadow: 0 0 10px rgba(255, 0, 127, 0.5); overflow: hidden; width: 65px; height: 65px;">
+        <img [src]="juego.imagen_url || 'assets/placeholder-game.png'" alt="{{ juego.titulo }}" style="object-fit: cover; width: 100%; height: 100%;" />
+      </ion-thumbnail>
+
+      <!-- Textos informativos con fuentes estilizadas de alto contraste -->
+      <ion-label style="margin-left: 8px;">
+        <h2 style="color: #ffffff; font-weight: 700; font-size: 1.15rem; letter-spacing: 0.5px; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">
+          {{ juego.titulo }}
+        </h2>
+        <p style="color: #00f0ff; font-weight: 600; font-size: 0.85rem; text-transform: uppercase; margin-top: 4px;">
+          {{ juego.plataforma }} <span style="color: #6a6e85;">|</span> {{ juego.categoria }}
+        </p>
+        <!-- Bloque de Precio destacado con gradiente de texto dorado/amarillo -->
+        <p class="precio-stock" style="color: #fff; font-size: 0.9rem; margin-top: 4px; font-weight: 600;">
+          Precio: <span style="color: #ffb703; font-weight: 800; text-shadow: 0 0 5px rgba(255,183,3,0.3);">${{ juego.precio }}</span> 
+          <span style="color: #6a6e85; margin: 0 4px;">•</span> 
+          Stock: <span style="color: #39ff14; font-weight: 700;">{{ juego.stock }} u.</span>
+        </p>
+      </ion-label>
+
+      <!-- Botones de Acción estilizados con gradientes y bordes nítidos -->
+      <div slot="end" style="display: flex; flex-direction: column; gap: 6px;">
+        <!-- Botón Editar: Gradiente Amarillo Neón a Naranja -->
+        <ion-button style="--background: linear-gradient(135deg, #ffcc00 0%, #ff6600 100%); --background-activated: #ff6600; --color: #000000; font-weight: 700; font-size: 0.75rem; --border-radius: 6px; height: 28px; margin: 0; box-shadow: 0 2px 8px rgba(255,102,0,0.3);"
+                    [routerLink]="['/videojuegos-form', juego.id]">
+          Editar
+        </ion-button>
+        
+        <!-- Botón Eliminar: Gradiente Rojo Crimson a Carmesí Oscuro -->
+        <ion-button style="--background: linear-gradient(135deg, #ff0055 0%, #990022 100%); --background-activated: #990022; --color: #ffffff; font-weight: 700; font-size: 0.75rem; --border-radius: 6px; height: 28px; margin: 0; box-shadow: 0 2px 8px rgba(255,0,85,0.3);"
+                    (click)="eliminar(juego.id!)">
+          Borrar
+        </ion-button>
+      </div>
+
+    </ion-item>
+  </ion-list>
+
+  <!-- Botón Flotante de Agregar (+) con Gradiente de Luz de Neón y efecto de pulso radiante -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" style="margin-bottom: 16px; margin-right: 16px;">
+    <ion-fab-button routerLink="/videojuegos-form" 
+                    style="--background: linear-gradient(135deg, #00f0ff 0%, #7000ff 100%); --color: #ffffff; box-shadow: 0 0 20px rgba(0, 240, 255, 0.6); --border-radius: 50%; font-size: 1.8rem; font-weight: bold;">
+      +
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

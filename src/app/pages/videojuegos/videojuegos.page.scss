@@ -1,0 +1,6 @@
+ion-content.ion-padding {
+  // ❌ NO USAR: background-color: antiquewhite;
+  
+  //  FORMA CORRECTA: Variable nativa de Ionic
+  --background: antiquewhite;
+}
